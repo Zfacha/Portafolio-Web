@@ -1,0 +1,21 @@
+#titulo{
+    color: blue;
+}
+
+.p1{
+    background-color: aqua;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: large;
+    font-style: italic;
+    font-weight: bold;
+}
+
+#bibliografia{
+    background-color: #0055A4;
+    color: white;
+}
+
+.lista{
+    background-color: #00AEEF;
+    color: #001F5B;
+}

@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Space Marines</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body class="bg-dark text-white">
+
+    <header>
+        <nav class="navbar navbar-expand navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="#inicio">Warhammer 40K</a>
+                <div class="navbar-nav">
+                    <a class="nav-link" href="#inicio">Inicio</a>
+                    <a class="nav-link" href="#capitulos">Capitulos</a>
+                    <a class="nav-link" href="#galeria">Galeria</a>
+                    <a class="nav-link" href="#contacto">Contacto</a>
+                    <a class="nav-link" href="#final">Final</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" id="inicio">
+
+        <h1 class="text-center mt-4">SPACE MARINES</h1>
+        <p class="text-center">En nombre del Emperador.</p>
+
+        <section id="galeria">
+            <div id="carrusel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="marine1.jpg" class="d-block w-100" height="300" alt="Space Marine">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="marine2.jpg" class="d-block w-100" height="300" alt="Marine imperial">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="marine3.jpg" class="d-block w-100" height="300" alt="Marine en combate">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="marine4.jpg" class="d-block w-100" height="300" alt="Guerrero espacial">
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" data-bs-target="#carrusel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" data-bs-target="#carrusel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="capitulos">
+            <h2 class="text-center mt-4">Capitulos</h2>
+
+            <div class="row g-3">
+
+                <article class="col-md-4">
+                    <div class="card h-100">
+                        <img src="ultramarines.jpg" class="card-img-top"
+                            style="height: 200px; object-fit: cover;" alt="Ultramarines">
+                        <div class="card-body">
+                            <h5>Ultramarines</h5>
+                            <p>Defensores del Imperio.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-md-4">
+                    <div class="card h-100">
+                        <img src="salamanders.jpg" class="card-img-top"
+                            style="height: 200px; object-fit: cover;" alt="Salamanders">
+                        <div class="card-body">
+                            <h5>Salamanders</h5>
+                            <p>Maestros del fuego.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="col-md-4">
+                    <div class="card h-100">
+                        <img src="blacktemplars.jpg" class="card-img-top"
+                            style="height: 200px; object-fit: cover;" alt="Black Templars">
+                        <div class="card-body">
+                            <h5>Black Templars</h5>
+                            <p>Guerreros de la cruzada.</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="contacto" class="mt-4">
+            <h2>Contacto</h2>
+
+            <form id="formulario">
+                <input class="form-control mb-2" id="nombre"
+                    placeholder="Nombre" required>
+
+                <input class="form-control mb-2" type="email"
+                    placeholder="Correo electronico" required>
+
+                <textarea class="form-control mb-2"
+                    placeholder="Mensaje" required></textarea>
+
+                <button class="btn btn-primary">Enviar</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="final" class="bg-primary text-center mt-4 p-3">
+        <p>Warhammer 40K - Por el Emperador</p>
+        <p>Contacto: contacto@spacemarines.com</p>
+        <a href="#inicio" class="text-white me-3">Inicio</a>
+        <a href="#capitulos" class="text-white me-3">Capitulos</a>
+        <a href="#contacto" class="text-white">Contacto</a>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById("formulario").addEventListener("submit", function(event) {
+            event.preventDefault();
+            alert("Mensaje enviado");
+        });
+    </script>
+
+</body>
+</html>
