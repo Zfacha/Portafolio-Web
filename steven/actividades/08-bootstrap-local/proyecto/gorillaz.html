@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gorillaz - Sitio Oficial</title>
+    <!-- Vinculación local de Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        .carousel-item img {
+            height: 380px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">Gorillaz</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#carrusel">Galería</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#discografia">Discografía</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#integrantes">Integrantes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#footer">Info</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4" id="inicio">
+
+        <div class="text-center mb-4">
+            <h1>Gorillaz</h1>
+            <p class="text-muted">La banda virtual más famosa del mundo</p>
+        </div>
+
+        <section id="carrusel" class="mb-5">
+            <div id="carouselGorillaz" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselGorillaz" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselGorillaz" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselGorillaz" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carouselGorillaz" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="img/gorilaz1.jfif" class="d-block w-100" alt="Imagen 1 de Gorillaz">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/gorillaz2.jpg" class="d-block w-100" alt="Imagen 2 de Gorillaz">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/gorillaz3.jpg" class="d-block w-100" alt="Imagen 3 de Gorillaz">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/gorillaz4.png" class="d-block w-100" alt="Imagen 4 de Gorillaz">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselGorillaz" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselGorillaz" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <section id="discografia" class="mb-5">
+            <h2 class="mb-3 text-center">Discografía Destacada</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Gorillaz (2001)</h5>
+                            <p class="card-text">Álbum debut con éxitos como "Clint Eastwood" y "19-2000".</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Demon Days (2005)</h5>
+                            <p class="card-text">Incluye clásicos como "Feel Good Inc." y "DARE".</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Plastic Beach (2010)</h5>
+                            <p class="card-text">Un álbum conceptual con colaboraciones de lujo.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="integrantes" class="mb-5">
+            <h2 class="mb-3 text-center">Integrantes de Gorillaz</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 text-center">
+                        <img src="img/2D.jpg" class="card-img-top" alt="Imagen de 2D">
+                        <div class="card-body">
+                            <h5 class="card-title">2D</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center">
+                        <img src="img/Murdoc.jfif" class="card-img-top" alt="Imagen de Murdoc">
+                        <div class="card-body">
+                            <h5 class="card-title">Murdoc Niccals</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center">
+                        <img src="img/noodle.jfif" class="card-img-top" alt="Imagen de Noodle">
+                        <div class="card-body">
+                            <h5 class="card-title">Noodle</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 text-center">
+                        <img src="img/russel.jfif" class="card-img-top" alt="Imagen de Russel">
+                        <div class="card-body">
+                            <h5 class="card-title">Russel Hobbs</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="mb-5">
+            <h2 class="mb-3">Contacto / Fan Club</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre" placeholder="Ingrese su nombre">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" rows="3" placeholder="Escriba su mensaje aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer id="footer" class="bg-dark text-white py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0 text-center">&copy; 2026 Gorillaz Fan Site</p>
+        </div>
+    </footer>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

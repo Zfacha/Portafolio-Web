@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System of a Down - Sitio Oficial</title>
+    <!-- Vinculación local de Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        
+        .carousel-item img {
+            height: 380px;
+            object-fit: cover;
+        }
+    </style>
+
+</head>
+<body>
+
+    
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#">SOAD</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#carrusel">Galería</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#banda">Integrantes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#footer">Info</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4" id="inicio">
+
+        <!-- Titulo Principal -->
+        <div class="text-center mb-4">
+            <h1>System of a Down</h1>
+            <p class="text-muted">Banda de Rock & Metal Altamente Reconocida</p>
+        </div>
+
+        <!-- Carrusel de 4 Imágenes Locales -->
+        <section id="carrusel" class="mb-5">
+            <div id="carouselSoad" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselSoad" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselSoad" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselSoad" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carouselSoad" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="img/Soad.webp" class="d-block w-100" alt="Imagen 1 de SOAD">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/Soad2.webp" class="d-block w-100" alt="Imagen 2 de SOAD">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/Soad6.jpg" class="d-block w-100" alt="Imagen 3 de SOAD">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="img/Soad4.jpg" class="d-block w-100" alt="Imagen 4 de SOAD">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselSoad" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselSoad" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Sistema de Grillas Bootstrap -->
+        <section id="banda" class="mb-5">
+            <h2 class="mb-3 text-center">Discografía y Más</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Toxicity (2001)</h5>
+                            <p class="card-text">Segundo álbum de estudio de la banda, que incluye grandes éxitos como "Chop Suey!" y "Toxicity".</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Mezmerize (2005)</h5>
+                            <p class="card-text">Primera parte del álbum doble lanzado en 2005, con temas reconocidos como "B.Y.O.B.".</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Hypnotize (2005)</h5>
+                            <p class="card-text">La segunda parte de su trabajo doble del 2005, complementando perfectamente el álbum previo.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Ver más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de Contacto -->
+        <section id="contacto" class="mb-5">
+            <h2 class="mb-3">Contacto / Fan Club</h2>
+            <form>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-field form-control" id="nombre" placeholder="Ingrese su nombre">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="mb-3">
+                    <label for="mensaje" class="form-label">Mensaje</label>
+                    <textarea class="form-control" id="mensaje" rows="3" placeholder="Escriba su mensaje aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página (Footer) con Información de Contacto y Enlaces -->
+    <footer id="footer" class="bg-dark text-white py-4 mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h5>Información de Contacto</h5>
+                    <p class="small mb-1">Email: info@soadfans.com</p>
+                    <p class="small mb-1">Teléfono: +1 800 555 7623</p>
+                    <p class="small">Ubicación: Los Angeles, California</p>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h5>Enlaces de Interés</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-white-50">Sitio Oficial SOAD</a></li>
+                        <li><a href="#" class="text-white-50">Tienda de Merchandising</a></li>
+                        <li><a href="#" class="text-white-50">Próximos Tours y Conciertos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-2 border-secondary">
+            <p class="text-center small mb-0">&copy; 2026 System of a Down - Fan Page. Proyecto Práctico.</p>
+        </div>
+    </footer>
+
+    <!-- Vinculación local del JS de Bootstrap -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEVEN | Portafolio de Luchador</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #120805; color: white; }
+
+        .portada {
+            min-height: 470px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            text-align: left;
+            padding: 70px 8%;
+            background-image: linear-gradient(270deg, rgba(18,8,5,0.02) 0%, rgba(18,8,5,0.18) 38%, rgba(18,8,5,0.88) 68%, rgba(18,8,5,0.96) 100%), url("portada-steven.jfif");
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid #f97316;
+        }
+        .portada h1, .portada h2, .portada p, .portada .boton { max-width: 56%; }
+        .carrusel-proyectos { width: 100%; }
+        .carrusel-ventana { width: 100%; overflow: hidden; }
+        .carrusel-pista { display: flex; width: 100%; transition: transform .55s ease; }
+        .proyectos-pagina { flex: 0 0 100%; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; align-items: stretch; }
+        .proyectos-pagina .tarjeta { display: flex; flex-direction: column; min-width: 0; }
+        .proyectos-pagina .contenido { display: flex; flex-direction: column; flex: 1; }
+        .proyectos-pagina .contenido p { flex: 1; }
+        .proyectos-pagina .captura { height: 185px; background: #1f100c; }
+        .proyectos-pagina .captura img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+        .controles-carrusel { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 28px; color: #c4a090; }
+        .flecha-carrusel { width: 42px; height: 42px; border: 1px solid #f97316; background: #1a0c08; color: #fff7ed; font-size: 20px; cursor: pointer; transition: .25s; }
+        .flecha-carrusel:hover { background: #c2410c; box-shadow: 0 0 14px #f9731666; }
+        .flecha-carrusel:disabled { opacity: .3; cursor: default; box-shadow: none; }
+        #indicador-proyectos { min-width: 45px; text-align: center; letter-spacing: 2px; }
+        @media (max-width: 900px) { .proyectos-pagina { grid-template-columns: repeat(2, minmax(0, 1fr)); } .portada { background-position: 62% center; } }
+        @media (max-width: 600px) { .proyectos-pagina { grid-template-columns: 1fr; } .portada { min-height: 420px; align-items: center; text-align: center; background-image: linear-gradient(0deg, rgba(18,8,5,.78), rgba(18,8,5,.18)), url("portada-steven.jfif"); background-position: 70% center; } .portada h1, .portada h2, .portada p, .portada .boton { max-width: 100%; } }
+
+        header {
+            background-color: #1a0c08;
+            border-bottom: 2px solid #f97316;
+            padding: 20px 8%;
+        }
+        header a {
+            color: #fb923c;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .portada h1 {
+            font-size: 65px;
+            letter-spacing: 8px;
+            color: #fff7ed;
+            text-shadow: 0 0 20px #f97316;
+            margin-bottom: 15px;
+        }
+        .portada h2 {
+            color: #fb923c;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+        .portada p {
+            color: #e7cfc0;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .boton {
+            display: inline-block;
+            padding: 13px 25px;
+            margin-top: 25px;
+            background-color: #c2410c;
+            color: white;
+            text-decoration: none;
+            border: 1px solid #fb923c;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .boton:hover {
+            background-color: #f97316;
+            color: #120805;
+            box-shadow: 0 0 20px #f97316;
+        }
+
+        section { padding: 70px 8%; }
+        .titulo { margin-bottom: 40px; }
+        .titulo h2 {
+            font-size: 32px;
+            letter-spacing: 4px;
+            color: #fff7ed;
+            margin-bottom: 12px;
+        }
+        .titulo p { color: #c4a090; max-width: 720px; }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px 40px;
+            background: #1a0c08;
+            border: 1px solid #7c2d12;
+            padding: 30px;
+        }
+        .datos p { color: #e7cfc0; font-size: 16px; }
+        .datos strong { color: #fb923c; }
+
+        .tarjeta {
+            background: #1a0c08;
+            border: 1px solid #7c2d12;
+            overflow: hidden;
+            transition: .3s;
+        }
+        .tarjeta:hover {
+            border-color: #f97316;
+            box-shadow: 0 0 18px #f9731633;
+            transform: translateY(-4px);
+        }
+        .contenido { padding: 25px; }
+        .numero {
+            color: #fb923c;
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+        .fecha {
+            display: block;
+            color: #9a7160;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+        .contenido h3 { margin: 12px 0; font-size: 22px; }
+        .contenido p {
+            color: #c4a090;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .contenido .boton {
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+
+        footer {
+            background-color: #0a0403;
+            border-top: 1px solid #5c2410;
+            text-align: center;
+            padding: 30px;
+            color: #9a7160;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .datos { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            .portada h1 { font-size: 40px; }
+            section { padding: 40px 5%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="../Pagina_principal.html">← VOLVER A SELECCIÓN DE LUCHADORES</a>
+    </header>
+
+    <div class="portada">
+        <h1>STEVEN</h1>
+        <h2>JUGADOR 1</h2>
+        <p>INGENIERÍA EN SISTEMAS • UNIVALLE</p>
+        <p>Desarrollo Web I - Portafolio del semestre</p>
+        <a href="#actividades" class="boton">VER MIS PROYECTOS</a>
+    </div>
+
+    <section>
+        <div class="titulo">
+            <h2>PERFIL DEL DESARROLLADOR</h2>
+            <p>Información del desarrollador</p>
+        </div>
+        <div class="datos">
+            <p><strong>Nombre:</strong> André Steven Valdez Bellido</p>
+            <p><strong>Universidad:</strong> Univalle</p>
+            <p><strong>Carrera:</strong> Ingeniería en Sistemas</p>
+            <p><strong>Semestre:</strong> Segundo</p>
+            <p><strong>Especialidad:</strong> Desarrollo Web</p>
+            <p><strong>Habilidades:</strong> HTML, CSS, JavaScript, Bootstrap, Git</p>
+        </div>
+    </section>
+
+    <section class="actividades" id="actividades">
+        <div class="titulo">
+            <h2>MIS PROYECTOS</h2>
+            <p>Solo trabajos marcados como entregados en Teams, en orden cronológico del semestre.</p>
+        </div>
+
+        <div class="carrusel-proyectos" aria-label="Proyectos entregados del semestre">
+            <div class="carrusel-ventana">
+                <div class="carrusel-pista" id="pista-proyectos">
+                    <div class="proyectos-pagina">
+                        <article class="tarjeta">
+                            <div class="captura"><img src="../img/Stev.jfif" alt="Evidencia de Tipos de hosting"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 01 · INVESTIGACIÓN</span>
+                                <span class="fecha">14 DE AGOSTO DE 2026</span>
+                                <h3>Tipos de hosting y frontend</h3>
+                                <p>Investigación sobre redes, páginas web y lenguajes de programación en frontend. Incluye informe Word y material en PDF.</p>
+                                <a href="actividades/01-hosting/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="actividades/03-tablas-formularios/evidencia.jpg" alt="Evidencia de tablas y formularios"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 02 · UNIDAD 2</span>
+                                <span class="fecha">11 DE SEPTIEMBRE DE 2026</span>
+                                <h3>Práctica HTML: tablas y formularios</h3>
+                                <p>Ejercicio de tablas con rowspan/colspan y formularios HTML. Se conserva el HTML entregado y la captura de evidencia.</p>
+                                <a href="actividades/03-tablas-formularios/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="../img/Stev.jfif" alt="Evidencia del modelo de cajas"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 03 · UNIDAD 2</span>
+                                <span class="fecha">SEPTIEMBRE DE 2026</span>
+                                <h3>Modelo de cajas CSS</h3>
+                                <p>Práctica de margin, padding, border y posicionamiento con cajas de colores para entender el box model.</p>
+                                <a href="actividades/04-modelo-cajas/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="proyectos-pagina">
+                        <article class="tarjeta">
+                            <div class="captura"><img src="../img/Stev.jfif" alt="Evidencia Bootstrap 1"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 04 · UNIDAD 3</span>
+                                <span class="fecha">8 DE OCTUBRE DE 2026</span>
+                                <h3>Bootstrap 1 (CDN)</h3>
+                                <p>Primera práctica con Bootstrap desde CDN: navbar, botones, tabla y estilos propios. Archivo webb.html recuperado de Teams.</p>
+                                <a href="actividades/06-bootstrap-1/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="actividades/07-bootstrap-2/proyecto/img/Soad.webp" alt="Evidencia Bootstrap 2 SOAD"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 05 · UNIDAD 3</span>
+                                <span class="fecha">9 DE OCTUBRE DE 2026</span>
+                                <h3>Bootstrap 2: System of a Down</h3>
+                                <p>Sitio temático con Bootstrap local dedicado a System of a Down, con galería de imágenes y componentes de layout.</p>
+                                <a href="actividades/07-bootstrap-2/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="actividades/08-bootstrap-local/proyecto/img/gorillaz2.jpg" alt="Evidencia Bootstrap local Gorillaz"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 06 · UNIDAD 3</span>
+                                <span class="fecha">12 DE OCTUBRE DE 2026</span>
+                                <h3>Bootstrap en local: Gorillaz</h3>
+                                <p>Página oficial ficticia de Gorillaz con Bootstrap instalado localmente, carrusel, discografía e integrantes.</p>
+                                <a href="actividades/08-bootstrap-local/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="proyectos-pagina">
+                        <article class="tarjeta">
+                            <div class="captura"><img src="actividades/09-control-versiones/pagina.png" alt="Evidencia control de versiones"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 07 · UNIDAD 5</span>
+                                <span class="fecha">20 DE NOVIEMBRE DE 2026</span>
+                                <h3>Repositorio en GitHub</h3>
+                                <p>Configuración de repositorio y proyecto web en GitHub, con capturas del perfil, página y código del repo.</p>
+                                <a href="actividades/09-control-versiones/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="../img/Stev.jfif" alt="Evidencia trabajo colaborativo"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 08 · UNIDAD 5</span>
+                                <span class="fecha">23 DE NOVIEMBRE DE 2026</span>
+                                <h3>Trabajo colaborativo</h3>
+                                <p>Sitio de servicios automotrices (Taller Apex) desarrollado en pareja con Miguel Ángel Acosta sobre GitHub.</p>
+                                <a href="actividades/10-trabajo-colaborativo/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                        <article class="tarjeta">
+                            <div class="captura"><img src="../img/Stev.jfif" alt="Evidencia alternativas a Git"></div>
+                            <div class="contenido">
+                                <span class="numero">ACTIVIDAD 09 · UNIDAD 5</span>
+                                <span class="fecha">27 DE NOVIEMBRE DE 2026</span>
+                                <h3>Alternativas a Git y GitHub</h3>
+                                <p>Investigación documentada sobre sistemas de control de versiones y plataformas alternativas de alojamiento.</p>
+                                <a href="actividades/11-alternativas-git/index.html" class="boton">VER PROYECTO</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <div class="controles-carrusel">
+                <button type="button" class="flecha-carrusel" id="proyecto-anterior" aria-label="Ver los tres proyectos anteriores">&#10094;</button>
+                <span id="indicador-proyectos" aria-live="polite">1 / 3</span>
+                <button type="button" class="flecha-carrusel" id="proyecto-siguiente" aria-label="Ver los tres proyectos siguientes">&#10095;</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>STEVEN · PLAYER 1 · PORTAFOLIO WEB</footer>
+
+    <script>
+        const pistaProyectos = document.getElementById("pista-proyectos");
+        const paginasProyectos = document.querySelectorAll(".proyectos-pagina");
+        const botonAnterior = document.getElementById("proyecto-anterior");
+        const botonSiguiente = document.getElementById("proyecto-siguiente");
+        const indicadorProyectos = document.getElementById("indicador-proyectos");
+        let paginaActual = 0;
+
+        function actualizarCarrusel() {
+            pistaProyectos.style.transform = "translateX(-" + (paginaActual * 100) + "%)";
+            indicadorProyectos.textContent = (paginaActual + 1) + " / " + paginasProyectos.length;
+            botonAnterior.disabled = paginaActual === 0;
+            botonSiguiente.disabled = paginaActual === paginasProyectos.length - 1;
+        }
+
+        botonAnterior.addEventListener("click", function () {
+            if (paginaActual > 0) {
+                paginaActual = paginaActual - 1;
+                actualizarCarrusel();
+            }
+        });
+
+        botonSiguiente.addEventListener("click", function () {
+            if (paginaActual < paginasProyectos.length - 1) {
+                paginaActual = paginaActual + 1;
+                actualizarCarrusel();
+            }
+        });
+
+        actualizarCarrusel();
+    </script>
+</body>
+</html>
